@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SistemaPedidos.ApiRest/SistemaPedidos.ApiRest.csproj" />
+    <Project Path="src/SistemaPedidos.Frontend/SistemaPedidos.Frontend.csproj" />
+  </Folder>
+</Solution>

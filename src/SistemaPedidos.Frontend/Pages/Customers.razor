@@ -1,0 +1,40 @@
+﻿@page "/customers"
+@using SistemaPedidos.Frontend.Models
+@inject HttpClient HttpClient
+<PageTitle>Customers</PageTitle>
+
+<h3>Customers</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th class="table-primary">Id</th>
+            <th class="table-primary">Name</th>
+            <th class="table-primary">Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in List)
+        {
+            <tr>
+                <td>@customer.Id</td>
+                <td>@customer.Name</td>
+                <td>@customer.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+
+    public List<CustomerDto> List { get; set; } = new List<CustomerDto>();
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await HttpClient.GetFromJsonAsync<List<CustomerDto>>("http://localhost:5000/api/customers");
+        List = response ?? new List<CustomerDto>();
+
+    }
+
+}
