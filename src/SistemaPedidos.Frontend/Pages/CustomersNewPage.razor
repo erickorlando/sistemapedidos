@@ -1,0 +1,27 @@
+﻿@page "/customers/new"
+@using SistemaPedidos.Frontend.Models
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+
+<PageTitle>Nuevo Cliente</PageTitle>
+
+<h3>Nuevo Cliente</h3>
+
+<CustomersEdit Customer="Model" OnSave="OnSave" />
+
+
+@code {
+
+    public CustomerDto Model {get;set;} = new();
+
+    private async Task OnSave()
+    {
+        var response = await HttpClient.PostAsJsonAsync("api/customers", Model);
+        if (response.IsSuccessStatusCode)
+        {
+            // Handle success
+            NavigationManager.NavigateTo("/customers");
+        }
+    }
+
+}

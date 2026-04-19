@@ -9,10 +9,16 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.4" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Models/" />
+    <Folder Include="Repositories/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../SistemaPedidos.Frontend/SistemaPedidos.Frontend.csproj" />
   </ItemGroup>
 
 </Project>
